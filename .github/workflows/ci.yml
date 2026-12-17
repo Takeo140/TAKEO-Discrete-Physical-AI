@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: pytest (Python 3.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Unzip improved archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf extracted
+          mkdir -p extracted
+          unzip -q -o takeo-discrete-physical-ai.zip -d extracted
+          echo "Extracted contents:"
+          find extracted -maxdepth 3 -print | sort
+
+      - name: Locate project root
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker="$(find extracted \( -name pyproject.toml -o -name setup.py -o -name requirements.txt \) -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2- || true)"
+          if [ -n "$marker" ]; then
+            root="$(dirname "$marker")"
+          else
+            test_dir="$(find extracted -type d -name tests -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2- || true)"
+            if [ -n "$test_dir" ]; then
+              root="$(dirname "$test_dir")"
+            else
+              root="extracted"
+            fi
+          fi
+          echo "Project root: $root"
+          echo "PROJECT_ROOT=$root" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        shell: bash
+        working-directory: ${{ env.PROJECT_ROOT }}
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+          if [ -f requirements-dev.txt ]; then
+            python -m pip install -r requirements-dev.txt
+          fi
+          if [ -f pyproject.toml ] || [ -f setup.py ]; then
+            python -m pip install -e ".[test]" || python -m pip install -e . || echo "Editable install not applicable; continuing with PYTHONPATH."
+          fi
+          python -m pip install pytest
+
+      - name: Run tests
+        shell: bash
+        working-directory: ${{ env.PROJECT_ROOT }}
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD:$PWD/src:${PYTHONPATH:-}"
+          python -m pytest -q
