@@ -1,0 +1,45 @@
+{
+  "model": "TAKEO Unified Physical AI (complex + quantum-discrete re-uploading + physical transformer + gated complex scan)",
+  "parameters_per_member": 127832,
+  "members": 2,
+  "train_trajectories": 1200,
+  "epochs": 8,
+  "test": "250 trajectories, seed 999, window 16, 36000 windows (same as TAKEO Discrete Physical AI)",
+  "member_metrics": [
+    {
+      "seed": 0,
+      "val_rmse": 0.0005943242468409437,
+      "test_mse": 5.575319548572427e-07,
+      "test_rmse": 0.000746680624401921,
+      "rollout10_rmse": 0.04628899693489075
+    },
+    {
+      "seed": 1,
+      "val_rmse": 0.000656107159950876,
+      "test_mse": 6.666627666618297e-07,
+      "test_rmse": 0.000816494192668772,
+      "rollout10_rmse": 0.0583626963198185
+    }
+  ],
+  "ensemble": {
+    "test_mse": 4.4153591607533196e-07,
+    "test_rmse": 0.0006644816897968912,
+    "rollout10_rmse": 0.04577483981847763
+  },
+  "baselines": {
+    "persistence": {
+      "mse": 0.004433676600456238,
+      "rmse": 0.066585858862496
+    },
+    "linear_extrapolation": {
+      "mse": 0.00048640070599503815,
+      "rmse": 0.022054494009045824
+    },
+    "quadratic_extrapolation": {
+      "mse": 0.0001276537514058873,
+      "rmse": 0.011298395966060285
+    }
+  },
+  "previous_seed_rmse": 0.0214,
+  "train_seconds": 2980.3
+}
