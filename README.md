@@ -42,10 +42,10 @@ The earlier and original folders above are retained for reference; new use and d
 
 | Metric | Before | Final (`takeo-unified-ai/`) |
 | --- | ---: | ---: |
-| MSE | 3.115 | 0.000458 |
-| RMSE | — | 0.0214 |
+| MSE | 3.115 | 4.42e-07 |
+| RMSE | — | 0.000664 |
 
-The final version achieves **MSE 0.000458** and **RMSE 0.0214**, compared with the previous MSE of **3.115**.
+The final version achieves **MSE 4.42e-07** and **RMSE 0.000664**, compared with the previous MSE of **3.115**.
 
 ## License
 
