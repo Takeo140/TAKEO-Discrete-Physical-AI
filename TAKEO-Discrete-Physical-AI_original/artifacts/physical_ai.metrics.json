@@ -1,0 +1,10 @@
+{
+  "parameters": 1186,
+  "history": [
+    {
+      "epoch": 1,
+      "train_mse": 3.237066798739963,
+      "validation_mse": 2.7907945844862194
+    }
+  ]
+}
