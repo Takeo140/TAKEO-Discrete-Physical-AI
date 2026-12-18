@@ -1,0 +1,48 @@
+{
+  "arch": "v2",
+  "parameters": 40518,
+  "best_validation_mse": 6.464894459996786e-05,
+  "heldout": {
+    "trajectories": 250,
+    "seed": 999,
+    "windows": 36000,
+    "mse": 0.00010342605629314978,
+    "rmse": 0.01016986019044263,
+    "persistence_mse": 0.004433676600456238,
+    "linear_extrapolation_mse": 0.00048640070599503815
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "validation_mse": 0.00043249644028643767
+    },
+    {
+      "epoch": 2,
+      "validation_mse": 0.00025051452685147523
+    },
+    {
+      "epoch": 3,
+      "validation_mse": 0.00016658179487826096
+    },
+    {
+      "epoch": 4,
+      "validation_mse": 0.00014009827411630088
+    },
+    {
+      "epoch": 5,
+      "validation_mse": 0.00025553209448440207
+    },
+    {
+      "epoch": 6,
+      "validation_mse": 7.551271830581956e-05
+    },
+    {
+      "epoch": 7,
+      "validation_mse": 6.464894459996786e-05
+    },
+    {
+      "epoch": 8,
+      "validation_mse": 6.913556393960284e-05
+    }
+  ]
+}
