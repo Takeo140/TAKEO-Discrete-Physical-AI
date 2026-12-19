@@ -125,6 +125,7 @@ class UnifiedPhysicalAI(nn.Module):
         self.blend = nn.Parameter(torch.tensor(0.0))
 
     def forward(self, seq, return_reg=False):
+        seq = seq.float()  # FP32 baseline on both CPU and CUDA
         # pack state into 2 complex, plus scaled differences -> 4 complex
         def pack(x):
             return torch.stack((torch.stack((x[..., 0], x[..., 2]), -1),
@@ -172,3 +173,30 @@ class Ensemble(nn.Module):
 
 def count_parameters(model):
     return sum(p.numel() for p in model.parameters())
+
+
+def resolve_device(name="auto"):
+    """Resolve 'auto'/'cpu'/'cuda'/'cuda:N' to a torch.device.
+
+    'auto' picks a single NVIDIA CUDA GPU when available, else CPU.
+    Requesting CUDA when it is unavailable raises instead of silently
+    falling back, so benchmark results are never mislabeled.
+    """
+    if name is None or str(name) == "auto":
+        return torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    device = torch.device(str(name))
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError(
+                "CUDA requested but no NVIDIA GPU / CUDA build of PyTorch "
+                "is available on this machine")
+        if device.index is None:
+            device = torch.device("cuda:0")
+    elif device.type != "cpu":
+        raise ValueError(f"unsupported device: {name!r} (use auto/cpu/cuda)")
+    return device
+
+
+def ensure_fp32(model):
+    """Keep the FP32 baseline: cast all parameters/buffers to float32."""
+    return model.float()

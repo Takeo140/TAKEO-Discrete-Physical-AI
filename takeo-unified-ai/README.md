@@ -36,11 +36,30 @@ See `metrics.json` for the full record.
 ## Run
 
 ```bash
-pip install torch numpy
-python predict.py            # load unified_weights.pt, predict next state
-python train.py --epochs 8 --trajectories 1200 --members 2
+pip install torch numpy   # CUDA build of PyTorch for NVIDIA GPU use
+python predict.py            # auto: single CUDA GPU if available, else CPU
+python predict.py --device cpu
+python train.py --epochs 8 --trajectories 1200 --members 2 --device auto
+python benchmark.py --device auto   # batch-wise speed + GPU memory (JSON)
 pytest tests/
 ```
+
+## GPU support
+
+- `--device auto` (default) switches automatically between CPU and a
+  single NVIDIA CUDA GPU (`cuda:0`) for training and inference;
+  `--device cpu` / `--device cuda` force a device. Requesting CUDA on a
+  machine without it is an error, never a silent CPU fallback.
+- FP32 is the baseline precision on both CPU and GPU (no autocast /
+  half precision), so outputs are directly comparable.
+- `tests/test_device.py` checks CPU vs GPU outputs match within FP32
+  tolerance; it skips gracefully when no CUDA GPU is present.
+- `benchmark.py` measures inference speed per batch size
+  (default 1/8/32/128/512) and, on CUDA, GPU memory
+  allocated/reserved/peak. Run it on an NVIDIA GPU machine
+  (`python benchmark.py --device cuda --out benchmark.json`) for real
+  GPU numbers; on CPU-only machines it reports CPU speed and
+  `gpu_memory: null`.
 
 ## Limitations
 
