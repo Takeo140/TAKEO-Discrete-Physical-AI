@@ -74,3 +74,17 @@ safety-certified system.
 ## License
 
 Apache-2.0. Author: Takeo Yamamoto.
+
+## Virtual GPU benchmark (estimate, not measured)
+
+> **Virtual estimate only — not measured on real NVIDIA hardware.** CPU figures were measured; GPU figures are theoretical estimates assuming FP32 eager execution, inputs resident on GPU, and kernel-launch overhead dominating this tiny model (~27 MFLOP/sample). Run `python benchmark.py --device cuda` on a GPU machine for real numbers.
+
+| Batch | RTX 4060-class est. samples/sec | RTX 4090-class est. samples/sec |
+|---:|---:|---:|
+| 1 | 100–330 | 110–330 |
+| 8 | 730–2,300 | 800–2,300 |
+| 32 | 2,500–8,000 | 2,900–8,000 |
+| 128 | 7,100–21,000 | 9,100–26,000 |
+| 512 | 15,000–43,000 | 23,000–64,000 |
+
+Estimated GPU memory for inference: about 0.4–0.8 GiB total (weights ~1 MiB; CUDA context dominates).
